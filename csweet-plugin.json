@@ -1,0 +1,120 @@
+{
+  "$schema": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Sdk/main/schemas/csweet-plugin.v2.schema.json",
+  "manifestVersion": "2.0",
+  "kind": "service",
+  "rolePolicy": {
+    "profile": "individual-contributor.v1",
+    "declaredRoleKeys": [
+      "creator-tool-provider"
+    ]
+  },
+  "id": "com.csweet.toolchain.media-production",
+  "name": "Media Production",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "com.csweet",
+    "name": "C-Sweet"
+  },
+  "runtime": {
+    "type": "dotnet-project",
+    "projectPath": "src/CSweet.Plugins.Toolchain.MediaProduction/CSweet.Plugins.Toolchain.MediaProduction.csproj",
+    "targetFramework": "net10.0",
+    "defaultActivationMode": "OnDemand",
+    "defaultTickFrequencySeconds": 300,
+    "supportsMultipleInstallations": true,
+    "maximumConcurrentJobs": 1
+  },
+  "protocol": {
+    "minimumVersion": "2.0",
+    "maximumVersion": "2.x"
+  },
+  "provides": [
+    {
+      "name": "creator.media.captions.v1",
+      "description": "Lay out timed caption tracks for vertical video without reading media files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "captions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 49
+            }
+          },
+          "secondsPerShot": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "captions",
+          "secondsPerShot"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "cues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer"
+                },
+                "end": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 49
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "cues"
+        ],
+        "additionalProperties": false
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "work-item",
+      "riskClass": "standard"
+    }
+  ],
+  "requires": [],
+  "events": {
+    "subscribes": []
+  },
+  "configuration": [],
+  "credentials": [],
+  "webAccess": {
+    "mode": "None",
+    "rules": []
+  },
+  "ui": [],
+  "catalog": {
+    "summary": "Lay out timed caption tracks for vertical video without reading media files.",
+    "longDescription": "Lay out timed caption tracks for vertical video without reading media files.",
+    "category": "Marketing",
+    "keywords": [
+      "creator",
+      "video"
+    ],
+    "documentationUrl": "README.md"
+  }
+}

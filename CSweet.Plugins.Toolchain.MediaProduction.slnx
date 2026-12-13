@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CSweet.Plugins.Toolchain.MediaProduction/CSweet.Plugins.Toolchain.MediaProduction.csproj" />
+  <Project Path="tests/CSweet.Plugins.Toolchain.MediaProduction.Tests/CSweet.Plugins.Toolchain.MediaProduction.Tests.csproj" />
+</Solution>
